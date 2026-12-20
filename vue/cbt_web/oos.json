@@ -1,0 +1,12 @@
+{
+ "_note": "16기 10회차 Vue 과목평가 범위 밖. 시험 범위 = 1~6단원(Intro, Basic Syntax 01·02, SFC, Component State Flow, Router). 제외 = 각 교재 '참고' 챕터, SFC '추가 주제'(Virtual DOM, Composition API & Options API). units_out은 단원 전체가 범위 밖, questions는 범위 안 단원에서 제외 주제로 낸 문항 번호.",
+ "units_out": ["07", "08", "09", "10"],
+ "questions": {
+  "01": [20, 21, 26, 27],
+  "02": [25, 26],
+  "03": [25, 26, 28, 30],
+  "04": [20, 24, 25, 26, 27, 28, 29, 30],
+  "05": [21, 22, 23, 27, 28, 29, 30],
+  "06": [9]
+ }
+}

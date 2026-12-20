@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vue 단원별 CBT</title>
-<meta name="claude:search" content="SSAFY Vue 1~10단원 객관식 CBT 문제은행. 단원을 골라 시험 모드로 끝까지 풀고 채점하거나 연습 모드로 한 문제씩 정답과 해설을 확인한다. 왼쪽 문제지와 오른쪽 OMR 답안표기란이 있는 컴퓨터 기반 시험 화면이며, 틀린 문제는 오답노트 마크다운으로 내보낼 수 있다.">
+<meta name="claude:search" content="SSAFY Vue 1~10단원 CBT 문제은행과 과목평가 시험 범위(1~6단원) 모의고사. 객관식은 시험 모드로 끝까지 풀고 채점하거나 연습 모드로 한 문제씩 정답과 해설을 본다. 단답형은 입력값을 대소문자·기호까지 그대로 채점하고, 서술형은 글자 수와 모범 답안·핵심어로 스스로 점검한다. 문제지와 OMR 답안표기란이 있는 컴퓨터 기반 시험 화면이며 오답노트를 마크다운으로 내보낼 수 있다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,6 +169,33 @@ pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-heig
 .tag.right { background: var(--ok-soft); color: var(--ok); }
 .tag.trap { background: var(--omr-soft); color: var(--omr); margin-left: 0; }
 .tag.core { background: var(--accent-soft); color: var(--accent); }
+.tag.oos { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.chip .out { font-size: .7rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; }
+.wr-entry { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wr-entry p { margin: .2rem 0 0; }
+.wr-list { display: grid; gap: 14px; padding-block: 18px 48px; }
+.wr-sec { margin: 10px 0 0; font-size: 1.05rem; }
+.wcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; }
+.wcard .qno { font-size: 1.3rem; }
+.wfmt { margin: -.4rem 0 .7rem; font-size: .85rem; color: var(--muted); }
+.wrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.winput, .warea { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--ink); padding: .6rem .75rem; font-size: 16px; }
+.winput { flex: 1; width: auto; min-width: 0; min-height: 44px; font-family: var(--f-mono); }
+.warea { min-height: 120px; font-family: var(--f-body); line-height: 1.55; resize: vertical; margin-bottom: 6px; }
+.winput:focus-visible, .warea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.wcount { font-size: .8rem; color: var(--muted); margin-right: auto; }
+.wcount.ok { color: var(--ok); }
+.wbox { margin-top: .8rem; border-left: 3px solid var(--line); background: var(--surface-2); border-radius: 0 8px 8px 0; padding: .65rem .85rem; font-size: .93rem; display: grid; gap: .4rem; }
+.wbox p { margin: 0; }
+.wbox.good { border-color: var(--ok); }
+.wbox.bad { border-color: var(--bad); }
+.wbox .hd { font-weight: 700; }
+.wbox.good .hd { color: var(--ok); }
+.wbox.bad .hd { color: var(--bad); }
+.wbox .hint { color: var(--bad); font-size: .88rem; }
+.kw { display: inline-block; font-size: .8rem; border-radius: 999px; padding: .05rem .55rem; margin: .1rem .25rem .1rem 0; }
+.kw.hit { background: var(--ok-soft); color: var(--ok); }
+.kw.miss { background: var(--bad-soft); color: var(--bad); }
 .empty { color: var(--muted); text-align: center; padding: 24px; }
 .export-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .export-row .seg-help { display: block; }
@@ -228,12 +255,13 @@ pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-heig
         </div>
         <div class="opts-row">
           <div class="seg" role="group" aria-label="문항 범위">
-            <button type="button" id="scMock" aria-pressed="true">모의고사 50</button>
+            <button type="button" id="scMock" aria-pressed="true">모의고사</button>
+            <button type="button" id="scExam" aria-pressed="false">시험 범위</button>
             <button type="button" id="scAll" aria-pressed="false">전체 30</button>
             <button type="button" id="scBasic" aria-pressed="false">기본 1~20</button>
             <button type="button" id="scTrap" aria-pressed="false">함정 21~30</button>
           </div>
-          <span class="seg-help">모의고사 = 단원마다 최중요 5문항(10단원 50문항) · 함정 = 헷갈리는 쌍·코드 실수·뒤바꾼 개념만 모은 문항</span>
+          <span class="seg-help">모의고사 = 시험 범위(1~6단원 본문)에서 단원별 최중요 5문항 · 시험 범위 = 1~6단원에서 '참고'·'추가 주제' 문항을 뺀 전부 · 함정 = 헷갈리는 쌍·코드 실수만 모은 21~30번</span>
         </div>
         <label class="toggle"><input type="checkbox" id="shuffle"> 문제 순서 섞기 <span class="seg-help">(보기 순서는 고정 — 정답 위치는 단원마다 ①~④ 균등 배치)</span></label>
         <div class="start-row">
@@ -245,6 +273,14 @@ pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-heig
         </div>
         <p class="export-msg" id="storedMsg" role="status"></p>
         <textarea id="storedFallback" class="export-fb" readonly hidden aria-label="누적 오답노트 마크다운"></textarea>
+      </div>
+
+      <div class="panel wr-entry">
+        <div>
+          <strong>단답형·서술형 연습</strong>
+          <p class="seg-help" id="wrInfo"></p>
+        </div>
+        <button class="btn btn-primary" id="wrStart" type="button">단답·서술 풀기</button>
       </div>
     </div>
   </section>
@@ -331,6 +367,21 @@ pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-heig
       <div class="review" id="review"></div>
     </div>
   </section>
+  <section id="written" hidden>
+    <header class="bar">
+      <div class="wrap">
+        <span class="ttl">단답·서술</span>
+        <div class="seg" role="group" aria-label="유형">
+          <button type="button" id="wfAll" aria-pressed="true">전체</button>
+          <button type="button" id="wfS" aria-pressed="false">단답형</button>
+          <button type="button" id="wfD" aria-pressed="false">서술형</button>
+        </div>
+        <span class="seg-help tnum" id="wrScore" style="flex:1"></span>
+        <button class="btn" id="wrBack" type="button">처음으로</button>
+      </div>
+    </header>
+    <div class="wrap wr-list" id="wrList"></div>
+  </section>
 </div>
 
 <script type="application/json" id="bank">__BANK_JSON__</script>
@@ -348,13 +399,17 @@ pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-heig
   }
   const $ = (s) => document.querySelector(s);
   const LS = 'vue-cbt:v1';
+  const W = BANK.written || [], WI = Object.fromEntries(W.map((w) => [w.id, w]));
+  const MOCK_UNITS = UNIT_IDS.filter((u) => UNIT[u].questions.some((q) => q.mock));
+  const EXAM_UNITS = UNIT_IDS.filter((u) => !UNIT[u].out);
+  const MOCK_N = BANK.units.reduce((a, u) => a + u.questions.filter((q) => q.mock).length, 0);
   const store = {
     read() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch { return {}; } },
     write(v) { try { localStorage.setItem(LS, JSON.stringify(v)); } catch {} },
   };
 
   let S = {
-    screen: 'setup', mode: 'exam', shuffle: false, sel: [...UNIT_IDS], scope: 'mock',
+    screen: 'setup', mode: 'exam', shuffle: false, sel: [...MOCK_UNITS], scope: 'mock', wr: { a: {}, done: {}, f: 'all' },
     order: [], ans: {}, rev: {}, cur: 0, t0: 0, elapsed: 0, filter: 'wrong', confirm: false, sheet: false,
   };
 
@@ -381,25 +436,28 @@ pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-heig
     return out.join('');
   }
   const unitLabel = (id) => id + '단원 · ' + UNIT[id].title;
-  const inScope = (q) => S.scope === 'all' || (S.scope === 'mock' ? q.mock : S.scope === 'trap' ? q.trap : !q.trap);
+  const inScope = (q) => S.scope === 'all' || (S.scope === 'mock' ? q.mock : S.scope === 'exam' ? !q.oos : S.scope === 'trap' ? q.trap : !q.trap);
   const scopedIds = (u) => UNIT[u].questions.filter(inScope).map((q) => u + '-' + String(q.n).padStart(2, '0'));
-  const trapTag = (q) => (q.trap ? ' <span class="tag trap">함정</span>' : '') + (q.mock ? ' <span class="tag core">최중요</span>' : '');
+  const trapTag = (q) => (q.trap ? ' <span class="tag trap">함정</span>' : '') + (q.mock ? ' <span class="tag core">최중요</span>' : '') + (q.oos ? ' <span class="tag oos">시험 범위 밖</span>' : '');
   const fmt = (sec) => { const m = Math.floor(sec / 60), s = sec % 60; return (m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0'); };
 
   function show(screen) {
     S.screen = screen;
-    for (const id of ['setup', 'exam', 'result']) document.getElementById(id).hidden = id !== screen;
+    for (const id of ['setup', 'exam', 'result', 'written']) document.getElementById(id).hidden = id !== screen;
     window.scrollTo(0, 0);
   }
 
   // ---------- 시작 화면 ----------
   function renderSetup() {
-    $('#keynote').innerHTML = '정답 위치 시드 <span class="tnum">' + BANK.seed + ' · ' + BANK.seed2 + '</span><br>①②③④ 각 75개, 문제보다 먼저 배정';
+    $('#keynote').innerHTML = '시험 범위: 1~6단원 본문<br>(각 교재 참고·SFC 추가 주제 제외)<br>정답 위치 시드 <span class="tnum">' + BANK.seed + ' · ' + BANK.seed2 + '</span>';
+    $('#scMock').textContent = '모의고사 ' + MOCK_N;
+    $('#scExam').setAttribute('aria-pressed', S.scope === 'exam');
+    $('#wrInfo').textContent = `시험 범위 단답형 ${W.filter((w) => w.type === 'S').length}문제(대소문자·기호까지 그대로 채점) · 서술형 ${W.filter((w) => w.type === 'D').length}문제(30자 이상, 모범 답안·핵심어로 점검)`;
     $('#units').innerHTML = BANK.units.map((u) => {
       const on = S.sel.includes(u.id);
       return `<label class="chip${on ? ' on' : ''}"><input type="checkbox" value="${u.id}"${on ? ' checked' : ''}>
         <span class="box" aria-hidden="true"></span><span class="no">${u.id}</span>
-        <span class="nm">${esc(u.title)}</span><span class="ct">${scopedIds(u.id).length}문항</span></label>`;
+        <span class="nm">${esc(u.title)}</span>${u.out ? '<span class="out">시험 범위 밖</span>' : ''}<span class="ct">${scopedIds(u.id).length}문항</span></label>`;
     }).join('');
     $('#scMock').setAttribute('aria-pressed', S.scope === 'mock');
     $('#scAll').setAttribute('aria-pressed', S.scope === 'all');
@@ -430,7 +488,8 @@ pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-heig
   $('#modeExam').onclick = () => { S.mode = 'exam'; savePrefs(); renderSetup(); };
   $('#modePractice').onclick = () => { S.mode = 'practice'; savePrefs(); renderSetup(); };
   $('#shuffle').onchange = (e) => { S.shuffle = e.target.checked; savePrefs(); };
-  $('#scMock').onclick = () => { S.scope = 'mock'; S.sel = [...UNIT_IDS]; savePrefs(); renderSetup(); };
+  $('#scMock').onclick = () => { S.scope = 'mock'; S.sel = [...MOCK_UNITS]; savePrefs(); renderSetup(); };
+  $('#scExam').onclick = () => { S.scope = 'exam'; S.sel = [...EXAM_UNITS]; savePrefs(); renderSetup(); };
   $('#scAll').onclick = () => { S.scope = 'all'; savePrefs(); renderSetup(); };
   $('#scBasic').onclick = () => { S.scope = 'basic'; savePrefs(); renderSetup(); };
   $('#scTrap').onclick = () => { S.scope = 'trap'; savePrefs(); renderSetup(); };
@@ -673,18 +732,105 @@ pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-heig
   $('#retryWrong').onclick = () => startExam(S.order.filter((id) => S.ans[id] !== Q[id].ans));
   $('#toSetup').onclick = () => { show('setup'); renderSetup(); };
 
+  // ---------- 단답·서술 ----------
+  const nz = (x) => x.replace(/\s+/g, '');
+  const unitLine = (w) => esc(w.unit + '단원 · ' + UNIT[w.unit].title);
+  function saveWr() { const v = store.read(); v.wr = { a: S.wr.a, done: S.wr.done }; store.write(v); }
+  function lenInfo(text) { const all = text.length, ns = nz(text).length; return { all, ns, ok: ns >= 30 }; }
+  function shortHint(w, val) {
+    const lo = (x) => x.toLowerCase(), alnum = (x) => x.replace(/[^0-9a-zA-Z가-힣]/g, '');
+    if (!val) return '답을 입력하지 않았어요.';
+    if (w.a.some((a) => lo(a) === lo(val))) return '대소문자가 달라요. 시험에서는 오답이에요.';
+    if (w.a.some((a) => nz(a) === nz(val))) return '띄어쓰기가 달라요.';
+    if (w.a.some((a) => lo(alnum(a)) === lo(alnum(val)) && alnum(a))) return '특수문자(: @ . / - $ 등)를 확인하세요.';
+    return '';
+  }
+  function resultHtml(w) {
+    const val = (S.wr.a[w.id] || '').trim();
+    if (w.type === 'S') {
+      const ok = w.a.includes(val), hint = ok ? '' : shortHint(w, val);
+      return `<div class="wbox ${ok ? 'good' : 'bad'}"><p class="hd">${ok ? '정답' : '오답'}</p>` +
+        (ok ? '' : `<p>정답: ${w.a.map((a) => '<code>' + esc(a) + '</code>').join(' 또는 ')}${val ? ` · 내 답: <code>${esc(val)}</code>` : ''}</p>`) +
+        (hint ? `<p class="hint">${esc(hint)}</p>` : '') + `<p>${inline(w.e)}</p></div>`;
+    }
+    const L = lenInfo(val), flat = nz(val).toLowerCase();
+    const kws = w.k.map((alts) => ({ label: alts[0], hit: alts.some((a) => flat.includes(nz(a).toLowerCase())) }));
+    const hits = kws.filter((k) => k.hit).length;
+    return `<div class="wbox ${L.ok && hits === kws.length ? 'good' : 'bad'}">` +
+      `<p class="hd">${val ? `핵심어 ${hits} / ${kws.length} · 공백 제외 ${L.ns}자${L.ok ? '' : ' (30자 미만)'}` : '아직 답을 쓰지 않았어요'}</p>` +
+      `<p>${kws.map((k) => `<span class="kw ${k.hit ? 'hit' : 'miss'}">${esc(k.label)}</span>`).join('')}</p>` +
+      `<p><strong>모범 답안</strong> ${inline(w.m)}</p><p><strong>채점 포인트</strong> ${inline(w.e)}</p>` +
+      `<p class="seg-help">핵심어는 스스로 점검하는 힌트예요. 실제 채점은 의미로 하므로, 정답과 틀린 내용을 섞어 쓰지 않았는지 확인하세요.</p></div>`;
+  }
+  function renderWrScore() {
+    const sd = W.filter((w) => w.type === 'S' && S.wr.done[w.id]);
+    const right = sd.filter((w) => w.a.includes((S.wr.a[w.id] || '').trim())).length;
+    const dd = W.filter((w) => w.type === 'D' && S.wr.done[w.id]).length;
+    $('#wrScore').textContent = `단답 ${right} / ${W.filter((w) => w.type === 'S').length} 정답 · 서술 ${dd} / ${W.filter((w) => w.type === 'D').length} 확인`;
+  }
+  function renderWritten() {
+    for (const [id, f] of [['#wfAll', 'all'], ['#wfS', 'S'], ['#wfD', 'D']]) $(id).setAttribute('aria-pressed', S.wr.f === f);
+    let html = '';
+    for (const [typ, title] of [['S', '단답형'], ['D', '서술형']]) {
+      if (S.wr.f !== 'all' && S.wr.f !== typ) continue;
+      html += `<h2 class="wr-sec">${title}</h2>`;
+      for (const w of W.filter((x) => x.type === typ)) {
+        const val = S.wr.a[w.id] || '';
+        const field = typ === 'S'
+          ? `<div class="wrow"><input class="winput" id="in-${w.id}" data-w="${w.id}" value="${esc(val)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="단답 ${w.no} 답">` +
+            `<button class="btn btn-primary" type="button" data-grade="${w.id}">채점</button></div>`
+          : `<textarea class="warea" id="in-${w.id}" data-w="${w.id}" aria-label="서술 ${w.no} 답" placeholder="30자 이상으로 쓰기">${esc(val)}</textarea>` +
+            `<div class="wrow"><span class="wcount" id="cnt-${w.id}"></span><button class="btn btn-primary" type="button" data-grade="${w.id}">모범 답안 보기</button></div>`;
+        html += `<article class="wcard"><div class="qtop"><span class="qno tnum">${typ === 'S' ? '단답' : '서술'} ${w.no}</span><span class="qunit">${unitLine(w)}</span></div>` +
+          `<div class="stem">${block(w.q)}</div>${w.f ? `<p class="wfmt">형식: ${inline(w.f)}</p>` : ''}${field}` +
+          `<div id="res-${w.id}">${S.wr.done[w.id] ? resultHtml(w) : ''}</div></article>`;
+      }
+    }
+    $('#wrList').innerHTML = html;
+    for (const w of W) if (w.type === 'D' && $('#cnt-' + w.id)) updateCount(w.id);
+    renderWrScore();
+  }
+  function updateCount(id) {
+    const L = lenInfo(S.wr.a[id] || ''), el = $('#cnt-' + id);
+    if (!el) return;
+    el.textContent = `공백 포함 ${L.all}자 · 공백 제외 ${L.ns}자`;
+    el.classList.toggle('ok', L.ok);
+  }
+  function gradeW(id) {
+    S.wr.done[id] = true; saveWr();
+    $('#res-' + id).innerHTML = resultHtml(WI[id]);
+    renderWrScore();
+  }
+  $('#wrList').addEventListener('input', (e) => {
+    const id = e.target.dataset.w; if (!id) return;
+    S.wr.a[id] = e.target.value; saveWr();
+    if (WI[id].type === 'D') updateCount(id);
+    if (S.wr.done[id] && WI[id].type === 'D') $('#res-' + id).innerHTML = resultHtml(WI[id]);
+  });
+  $('#wrList').addEventListener('click', (e) => { const b = e.target.closest('[data-grade]'); if (b) gradeW(b.dataset.grade); });
+  $('#wrList').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.isComposing && e.target.classList.contains('winput')) { e.preventDefault(); gradeW(e.target.dataset.w); }
+  });
+  $('#wrStart').onclick = () => { show('written'); renderWritten(); };
+  $('#wrBack').onclick = () => { show('setup'); renderSetup(); };
+  for (const [id, f] of [['#wfAll', 'all'], ['#wfS', 'S'], ['#wfD', 'D']]) $(id).onclick = () => { S.wr.f = f; renderWritten(); window.scrollTo(0, 0); };
+
   // ---------- 부팅 / 핫리로드 ----------
   function boot(data) {
     const prefs = store.read().prefs;
     if (prefs) {
       S.mode = prefs.mode || S.mode; S.shuffle = !!prefs.shuffle;
       if (Array.isArray(prefs.sel)) S.sel = prefs.sel.filter((u) => UNIT[u]);
-      if (['mock', 'all', 'basic', 'trap'].includes(prefs.scope)) S.scope = prefs.scope;
+      if (['mock', 'exam', 'all', 'basic', 'trap'].includes(prefs.scope)) S.scope = prefs.scope;
     }
+    const wr = store.read().wr;
+    if (wr) S.wr = { ...S.wr, a: wr.a || {}, done: wr.done || {} };
     if (data && data.S && Array.isArray(data.S.order)) { S = { ...S, ...data.S, order: data.S.order.filter((id) => Q[id]) }; }
+    if (!S.wr || !S.wr.a) S.wr = { a: {}, done: {}, f: 'all' };
     renderSetup();
     if (S.screen === 'exam' && S.order.length) { S.t0 = Date.now() - S.elapsed * 1000; show('exam'); renderExam(true); }
     else if (S.screen === 'result' && S.order.length) { show('result'); renderResult(); }
+    else if (S.screen === 'written') { show('written'); renderWritten(); }
     else show('setup');
   }
   try { window.claude?.hot?.snapshot?.(() => ({ S: { ...S, sheet: false } })); } catch {}
