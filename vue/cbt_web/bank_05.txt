@@ -1,0 +1,299 @@
+@@ 05
+# 1
+Q Props에 대한 설명으로 가장 옳은 것은?
+1 자식 컴포넌트에서 부모 컴포넌트로 데이터를 올려 보내는 속성
+2 부모에서 자식으로 데이터를 전달하는 속성
+3 부모와 자식이 서로의 값을 자유롭게 바꿀 수 있는 양방향 속성
+4 다른 컴포넌트와 공유하지 않고 컴포넌트 내부에서만 쓰는 지역 데이터
+A 2
+E Props는 부모가 자식에게 데이터를 전달하는 사용자 지정 특성이다. 흐름은 한 방향(부모 → 자식)뿐이고 자식에게는 읽기 전용이다.
+
+# 2
+Q 자식 컴포넌트의 `<script setup>`에서 props를 선언하는 함수는?
+1 `getProps()`
+2 `setProps()`
+3 `defineProps()`
+4 `defineEmits()`
+A 3
+E 부모가 내려 보낸 props를 쓰려면 자식에서 `defineProps()`로 명시적으로 선언해야 한다. defineEmits는 이벤트 선언용.
+
+# 3
+Q 부모의 **반응형 데이터**를 자식에게 동적으로 전달하는 코드는?
+1 `<Child my-prop="data" />`
+2 `<Child v-on:my-prop="data" />`
+3 `<Child @my-prop="data" />`
+4 `<Child :my-prop="data" />`
+A 4
+E `v-bind`(약어 `:`)를 써야 부모 데이터와 자식 속성이 실시간으로 연결된다. ①은 문자열 "data"를 그대로 넘기는 정적 props.
+
+# 4
+Q Props 이름 컨벤션으로 **옳은** 것은?
+1 부모에서 전달할 때도 자식에서 선언할 때도 kebab-case(`my-msg`)를 쓴다.
+2 전달할 때는 camelCase, 선언할 때는 kebab-case를 쓴다.
+3 전달은 kebab-case(`my-msg`), 선언은 camelCase(`myMsg`)
+4 전달할 때는 PascalCase, 선언할 때는 camelCase를 쓴다.
+A 3
+E 부모 템플릿(HTML 속성)에서는 kebab-case, 자식 스크립트(JavaScript)에서는 camelCase로 쓴다.
+
+# 5
+Q 자식 컴포넌트가 전달받은 props를 직접 수정하면 안 되는 이유로 가장 적절한 것은?
+1 props를 수정하면 렌더링 성능이 크게 떨어지기 때문에
+2 props는 항상 문자열이라 다른 값으로 바꿀 수 없기 때문에
+3 단방향 데이터 흐름 원칙을 깨 흐름을 예측하기 어려워지기 때문에
+4 부모 컴포넌트가 바뀐 값을 알 방법이 전혀 없기 때문에
+A 3
+E props는 하향식 단방향 바인딩을 만든다. 자식이 바꾸고 싶으면 emit으로 부모에게 요청하고, 실제 변경은 부모가 한다.
+
+# 6
+Q 자식 컴포넌트 내부에서 props를 재할당하면 어떻게 되는가?
+1 경고와 함께 무시된다.
+2 부모의 원본 데이터도 함께 바뀐다.
+3 자식 화면만 바뀌고 부모 데이터는 그대로 남는다.
+4 컴파일 에러가 나며 앱이 실행되지 않는다.
+A 1
+E props는 읽기 전용이라 재할당은 경고와 함께 무시된다. 부모가 업데이트되면 자식의 props는 항상 최신 값으로 갱신된다.
+
+# 7
+Q `defineProps()` 선언 방식에 대한 설명으로 **옳지 않은** 것은?
+1 `defineProps(['myMsg'])`처럼 문자열 배열로 선언할 수 있다.
+2 객체 선언에서 키는 props 이름, 값은 `String` 같은 생성자 함수다.
+3 객체 선언은 유효성 검사와 설명서 역할을 하므로 권장된다.
+4 `import { defineProps } from 'vue'`가 필요하다.
+A 4
+E defineProps, defineEmits는 import 없이 쓰는 컴파일러 매크로다. Vue가 빌드할 때 알아서 처리한다.
+
+# 8
+Q 자식 컴포넌트의 **스크립트**에서 props 값 `myMsg`를 사용하는 방법으로 옳은 것은?
+1 `const props = defineProps({...})` 후 `props.myMsg`
+2 Options API처럼 `this.myMsg`로 접근한다.
+3 선언 없이 `myMsg.value`로 바로 읽는다.
+4 `defineProps()`를 쓰지 않고 `myMsg`라는 변수를 선언 없이 그대로 쓴다.
+A 1
+E 템플릿에서는 `{{ myMsg }}`처럼 변수처럼 쓰고, JS에서는 defineProps가 반환한 props 객체나 구조분해로 접근한다.
+
+# 9
+Q Parent → ParentChild → ParentGrandChild 순서로 `myMsg`를 전달하고 있다. Parent가 값을 바꾸면?
+1 ParentChild와 ParentGrandChild 모두 업데이트된다.
+2 props를 직접 받은 ParentChild만 업데이트되고 GrandChild는 그대로다.
+3 GrandChild는 복사본을 받았으므로 처음 값이 유지된다.
+4 새로고침해야 자식들에게 반영된다.
+A 1
+E GrandChild가 출력하는 값도 결국 Parent에 정의된 데이터다. 부모가 바꾸면 이를 전달받는 모든 하위 컴포넌트가 갱신된다.
+
+# 10
+Q ParentChild가 받은 props `myMsg`를 자식 ParentGrandChild에게 그대로 넘기는 코드는?
+1 `<ParentGrandChild my-msg="myMsg" />`
+2 `<ParentGrandChild :my-msg="myMsg" />`
+3 `<ParentGrandChild @my-msg="myMsg" />`
+4 `<ParentGrandChild v-model="myMsg" />`
+A 2
+E 변수 값을 넘기려면 v-bind(`:`)가 필요하다. ①은 "myMsg"라는 글자 자체를 넘기는 정적 props다.
+
+# 11
+Q v-for로 여러 자식 컴포넌트를 렌더링할 때 각 항목의 데이터를 전달하는 방법은?
+1 `my-prop="item"` 같은 정적 props
+2 `:my-prop="item"` 같은 동적 props
+3 자식이 emit으로 부모에게 항목을 요청
+4 `v-model="item"`으로 부모와 자식을 양방향 연결
+A 2
+E `<ParentItem v-for="item in items" :key="item.id" :my-prop="item" />`처럼 반복 요소를 동적 props로 내려 보낸다.
+
+# 12
+Q 자식 컴포넌트가 부모에게 "어떤 일이 일어났다"고 알리는 방법은?
+1 Props
+2 Watch
+3 Computed
+4 Emit
+A 4
+E Props가 부모가 보낸 "택배"라면 Emit은 자식이 부모에게 거는 "전화"다. 요청만 하고 실제 변경은 부모가 한다.
+
+# 13
+Q `<script setup>`에서 발신할 이벤트를 선언하고 emit 함수를 얻는 코드는?
+1 `const emit = defineProps(['someEvent'])`
+2 `const emit = createEmit('someEvent')`
+3 `const emit = defineEmits(['someEvent'])`
+4 `const emit = $emit(['someEvent'])`
+A 3
+E defineEmits는 발신할 이벤트를 선언하고 emit 함수를 반환한다. 배열(기본) 또는 객체(유효성 검사)로 선언한다.
+
+# 14
+Q 부모 컴포넌트에서 자식이 발신한 이벤트를 수신할 때 쓰는 디렉티브는?
+1 `v-bind`
+2 `v-on`
+3 `v-if`
+4 `v-model`
+A 2
+E `<ParentChild @some-event="someCallback" />`처럼 v-on(약어 `@`)으로 받고, 처리할 콜백을 연결한다.
+
+# 15
+Q 자식이 부모에게 데이터를 함께 전달하는 코드로 옳은 것은?
+1 `emit('myEvent', data)`
+2 `emit('myEvent').data`
+3 `props.myEvent = data`
+4 `emit(data, 'myEvent')`
+A 1
+E 첫 번째 인자는 이벤트 이름, 두 번째부터는 전달할 데이터를 순서대로 쓴다. 형식: `$emit(event, ...args)`.
+
+# 16
+Q 자식이 `emit('emitArgs', 1, 2, 3)`을 호출하고, 부모가 `@emit-args="getNumbers"`로 받는다. 콘솔 출력은?
+```js
+const getNumbers = function (...args) {
+  console.log(args)
+}
+```
+1 `1`
+2 `[1]`
+3 `undefined`
+4 `[1, 2, 3]`
+A 4
+E emit의 추가 인자들은 부모 핸들러의 매개변수로 전달된다. 나머지 매개변수 `...args`로 받으면 배열 `[1, 2, 3]`.
+
+# 17
+Q defineEmits 없이 **템플릿 표현식에서 바로** 사용자 정의 이벤트를 발신하는 코드는?
+1 `<button @click="emitEvent('someEvent')">`
+2 `<button @click="this.emit('someEvent')">`
+3 `<button @click="$event('someEvent')">`
+4 `<button @click="$emit('someEvent')">`
+A 4
+E 템플릿에서는 Vue가 제공하는 `$emit`을 직접 쓸 수 있다. `$event`는 DOM 이벤트 객체다.
+
+# 18
+Q 사용자 정의 이벤트의 이름 컨벤션으로 **옳은** 것은?
+1 선언·발신은 kebab-case, 부모에서 수신할 때는 camelCase
+2 선언·발신은 camelCase, 수신은 kebab-case
+3 선언·발신·수신 모두 PascalCase(`SomeEvent`)로 통일
+4 선언·발신·수신 모두 snake_case(`some_event`)로 통일
+A 2
+E props와 같은 규칙이다. JS에서는 camelCase, 부모 템플릿(HTML 속성)에서는 kebab-case.
+
+# 19
+Q `$event`, `$emit`, `$route`처럼 이름 앞에 붙는 `$`가 뜻하는 것은?
+1 Vue가 템플릿에 미리 넣어 둔 내장 속성·메서드
+2 개발자가 직접 만든 반응형 변수라는 표시
+3 모든 컴포넌트에서 공통으로 쓸 수 있는 전역 CSS 변수
+4 jQuery 문법을 함께 쓰고 있다는 표시
+A 1
+E `$` 표기는 Vue가 제공하는 공용 프로퍼티를 사용자 변수와 구분하기 위한 것이다.
+
+# 20
+Q Vue가 단방향 데이터 흐름(One-Way Data Flow)을 사용하는 이유로 가장 적절한 것은?
+1 props 전달 횟수를 줄여 렌더링 속도를 최대한 끌어올리기 위해서
+2 서버로 보내는 요청 수를 줄여 네트워크 부담을 덜기 위해서
+3 자식이 실수로 부모 상태를 바꾸지 못하게 해 흐름을 예측 가능하게 하려고
+4 부모와 자식이 항상 서로 다른 데이터를 갖도록 강제해 충돌을 막기 위해서
+A 3
+E 하위 컴포넌트가 상위 상태를 바꾸면 무한 루프나 디버깅 난이도 상승이 생긴다. 목표는 데이터 흐름의 일관성과 예측 가능성.
+
+# 21
+Q 두 코드가 자식에게 전달하는 값의 타입으로 옳은 것은?
+```html
+<SomeComponent num-props="1" />
+<SomeComponent :num-props="1" />
+```
+1 첫째는 문자열 "1", 둘째는 숫자 1
+2 둘 다 숫자 1
+3 둘 다 문자열 "1"
+4 첫째는 숫자 1, 둘째는 문자열 "1"
+A 1
+E 정적 props는 항상 문자열이다. 숫자·boolean·배열·객체를 넘길 때는 반드시 `:`(v-bind)를 쓴다.
+
+# 22
+Q 부모가 `<SomeComponent is-done="false" />`로 넘겼다. 자식에서 `if (isDone)` 조건은 어떻게 평가되는가?
+1 false로 평가되어 if 블록이 실행되지 않는다.
+2 undefined가 되어 if 블록이 실행되지 않는다.
+3 타입이 맞지 않아 에러가 난다.
+4 문자열 "false"라 참으로 평가된다.
+A 4
+E 비어 있지 않은 문자열은 참이다. 진짜 boolean false를 넘기려면 `:is-done="false"`.
+
+# 23
+Q Boolean 타입으로 선언한 props를 `<SomeComponent is-done />`처럼 **값 없이** 쓰면 자식이 받는 값은?
+1 `false`
+2 `true`
+3 빈 문자열 `""`
+4 `undefined`
+A 2
+E Boolean으로 선언한 props는 값 없이 속성만 쓰면 true로 처리된다(교재 64쪽 메모).
+
+# 24
+Q 객체·배열을 props로 받을 때의 주의사항으로 **옳은** 것은?
+1 자식에서 내부 값을 바꿔도 부모 원본에는 아무 영향이 없다.
+2 객체와 배열은 props로 넘길 수 없고 문자열만 넘길 수 있다.
+3 배열 props는 자동으로 복사되어 넘어오므로 마음대로 바꿔도 안전하다.
+4 자식에서 내부 값을 바꾸면 부모 원본도 바뀌므로 매우 주의해야 한다.
+A 4
+E 재할당은 막히지만 객체/배열의 내부 값 변경은 원본을 바꾼다. 부모 데이터를 바꾸려면 emit으로 요청한다.
+
+# 25
+Q `defineEmits()`가 emit 함수를 **반환**하는 이유로 옳은 것은?
+1 템플릿 안에서는 `$emit`을 사용할 수 없기 때문에
+2 `<script setup>`에서는 `$emit`을 직접 못 써서
+3 부모 컴포넌트가 그 함수를 받아 이벤트를 대신 발신하기 때문에
+4 emit 함수가 props의 유효성 검사를 함께 담당하기 때문에
+A 2
+E 템플릿에서는 `$emit(...)`, `<script setup>`에서는 defineEmits가 반환한 `emit(...)`을 쓴다.
+
+# 26
+Q 최하단 ParentGrandChild에서 Parent의 `name`을 바꾸는 실습에서 중간의 ParentChild가 하는 일은?
+1 `@update-name`으로 받아 다시 emit해 위로 전달한다.
+2 GrandChild 대신 Parent의 name 값을 직접 바꿔 준다.
+3 아무 코드가 없어도 이벤트가 DOM 이벤트처럼 Parent까지 버블링된다.
+4 name을 props로 받아 GrandChild 대신 수정한 뒤 다시 내려보낸다.
+A 1
+E 컴포넌트 이벤트는 바로 위 부모만 받으므로 중간 컴포넌트가 릴레이해야 한다. 단계가 깊어질수록 늘어나는 이 코드는 Pinia(State Management)에서 해결한다.
+
+# 27
+Q 다음 props 선언에 대한 설명으로 **옳지 않은** 것은?
+```js
+defineProps({
+  propB: [String, Number],
+  propC: { type: String, required: true },
+  propD: { type: Number, default: 10 }
+})
+```
+1 propB는 문자열과 숫자를 모두 허용한다.
+2 propC는 반드시 전달해야 하는 문자열이다.
+3 propD를 전달하지 않으면 undefined가 된다.
+4 잘못된 타입이 전달되면 콘솔에 경고가 출력된다.
+A 3
+E propD는 default가 10이라 전달하지 않으면 10이 된다. 객체 선언은 유효성 검사로 실수를 막아 주므로 권장된다.
+
+# 28
+Q 부모의 `<ParentInput v-model="searchText" />`가 실제로 하는 일은?
+1 `:model-value="searchText"` + `@update:model-value="..."`
+2 `:value="searchText"` + `@input="..."`
+3 `:search-text="searchText"` + `@search-text="searchText = $event"`
+4 `v-bind="searchText"` 하나만 적용
+A 1
+E 컴포넌트 v-model은 props(아래로) + emit(위로)을 한 번에 묶은 축약형이다. 폼 요소의 `v-model = :value + @input`과 같은 원리.
+
+# 29
+Q `defineModel()`에 대한 설명으로 **옳지 않은** 것은?
+1 import 없이 쓰는 매크로다.
+2 modelValue props 선언과 update:modelValue emit 선언을 한 줄로 처리한다.
+3 자식에서 model 값을 바꿔도 부모의 searchText는 바뀌지 않는다.
+4 자식은 `<input v-model="model">`처럼 받은 model을 다시 연결할 수 있다.
+A 3
+E 자식에서 model이 바뀌면 update:modelValue가 emit되어 부모의 searchText도 바뀐다(양방향).
+
+# 30
+Q 다음 emit 객체 선언에 대한 설명으로 **옳은** 것은?
+```js
+const emit = defineEmits({
+  click: null,
+  submit: ({ email, password }) => {
+    if (email && password) {
+      return true
+    } else {
+      console.warn('submit 이벤트가 옳지 않음')
+      return false
+    }
+  }
+})
+```
+1 submit 이벤트는 부모 컴포넌트에서 수신할 수 없게 된다.
+2 submit 이벤트의 인자를 검사해 조건이 맞지 않으면 경고한다.
+3 `click: null`은 click 이벤트의 발신을 금지한다는 뜻이다.
+4 객체로 선언하면 defineEmits가 emit 함수를 반환하지 않는다.
+A 2
+E emit도 객체 구문으로 선언하면 이벤트 인자의 유효성을 검사할 수 있다. `click: null`은 유효성 검사 없음.
