@@ -42,3 +42,6 @@ AI_python/시험대비/RAG/data/
 
 ### Django CBT 빌드 중간 산출물 (커밋 제외)
 django/cbt_web/questions.json
+
+### Vue CBT 빌드 중간 산출물 (커밋 제외)
+vue/cbt_web/questions.json
